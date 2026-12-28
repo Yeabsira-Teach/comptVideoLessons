@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computational Methods</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main class="page">
+  <header><h1>Computational Methods</h1><p id="greeting">ሰላም ✋, welcome!</p></header>
+  <section id="studentSelection" class="panel">
+    <p id="rosterMessage" class="message"></p>
+    <h2>Select your name</h2>
+    <div id="studentChoice" >
+      <label for="studentName">Choose Your name</label>
+      <select id="studentName">
+        <option value="Abebe">--Choose Your name--</option>
+      </select>
+      <button id="startLesson">Start lesson</button></div>
+  </section>
+  <section id="lesson" hidden>
+    <div class="student-line">
+      <span id="studentLabel"></span>
+      <span id="progressLabel"></span>
+    </div>
+    <div class="progress-track">
+      <div id="progressBar">        
+      </div>
+    </div>
+    <section class="panel">
+      <h2 id="pageTitle"></h2>
+      <div id="pageContent"></div>
+      <div id="homeworkArea" hidden>
+        <div id="questionList"></div>
+      </div>
+    </section>
+    <nav class="navigation">
+      <button id="backButton" class="secondary">&lt;&lt; back</button>
+      <button id="nextButton">next &gt;&gt;</button>
+      <button id="finishButton" hidden>Generate final Word document</button>
+    </nav>
+    <p id="statusMessage" class="message"></p>
+  </section><footer><p>Computational Methods</p></footer>
+</main>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
