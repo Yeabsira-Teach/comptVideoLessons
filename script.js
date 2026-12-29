@@ -9,12 +9,12 @@ const course={
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
-      video:"",
+      video:"https://notebooklm.link.google/lNoxIkPrdOkX",
       exercise:"Try the following exersises.",
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 3: Best approximation",
-      video:"",
+      video:"https://notebooklm.link.google/N9ao6bEAmBU7",
       exercise:"Try the following exersises.",
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
@@ -30,21 +30,25 @@ function openDB(){
     r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id"});
     r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
   }
+
 function allPhotos(){
   return new Promise((resolve,reject)=>{
     const r=db.transaction(STORE,"readonly").objectStore(STORE).getAll();
     r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
   }
+
 function putPhoto(x){
   return new Promise((resolve,reject)=>{
     const r=db.transaction(STORE,"readwrite").objectStore(STORE).put(x);
     r.onsuccess=resolve;r.onerror=()=>reject(r.error);});
   }
+
 function removePhoto(id){
   return new Promise((resolve,reject)=>{
     const r=db.transaction(STORE,"readwrite").objectStore(STORE).delete(id);
     r.onsuccess=resolve;r.onerror=()=>reject(r.error);});
   }
+
 function buildPages(){
   pages=[{type:"revision",title:"Last class revision and algorithm to a code"}];
   course.topics.forEach((t,i)=>pages.push(
@@ -53,9 +57,11 @@ function buildPages(){
     {type:"homework",topic:i,title:t.title+" - Homework"}));
   pages.push({type:"summary",title:"Final summary"});
 }
+
 function saveProgress(){
   localStorage.setItem(PROGRESS_KEY,JSON.stringify({pageIndex}));
 }
+
 $("startLesson").onclick=async()=>{
   student=$("studentName").value;
   if(!student){
@@ -71,6 +77,7 @@ $("startLesson").onclick=async()=>{
   $("studentSelection").hidden=true
   await startApp();
 };
+
 async function startApp(){
   const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
   if(!saved)
@@ -85,6 +92,7 @@ async function startApp(){
   pageIndex=Math.min(Math.max(p.pageIndex||0,0),pages.length-1);
   renderPage();
 }
+
 $("backButton").onclick=()=>{
   if(pageIndex>0){
     pageIndex--;
@@ -92,6 +100,7 @@ $("backButton").onclick=()=>{
     renderPage();
   }
 };
+
 $("nextButton").onclick=()=>{
   if(pageIndex<pages.length-1){
     pageIndex++;
@@ -99,12 +108,16 @@ $("nextButton").onclick=()=>{
     renderPage();
   }
 };
+
 $("finishButton").onclick=makeWord;
 function video(url){
   return url?`
-  <a href="${escapeHTML(url)}" allowfullscreen>url</a>`:"<p>Video missing.</p>";}
+  <a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to notebook video</a>`:"<p>Video missing.</p>";
+}
+
 function escapeHTML(s){
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
 async function renderPage(){
   const p=pages[pageIndex];
   $("pageTitle").textContent=p.title;
@@ -128,11 +141,12 @@ async function renderPage(){
   if(p.type==="summary"){
     const photos=(await allPhotos()).filter(x=>x.student===student);
     $("pageContent").innerHTML=`<p>Well done, ${escapeHTML(student)}. You have reached the end of the lesson.</p>
-    <p>Photographs saved: <b>${photos.length}</b></p>
+    <p>uploaded Homeworks: <b>${photos.length}/5</b></p>
     <p>Generate your Word document below, then upload it to Google Classroom.</p>`;
     $("finishButton").hidden=false;
   }
 }
+
 async function renderHomework(t){
   const target=$("questionList");target.innerHTML="";
   for(let q=0;q<course.topics[t].homework.length;q++){
@@ -164,7 +178,9 @@ async function renderHomework(t){
       showPhotos(t,q,previews);};
       await showPhotos(t,q,previews);
       target.append(section);
-    }}
+    }
+}
+
 async function showPhotos(t,q,target){
   target.innerHTML="";
   (await allPhotos()).filter(x=>x.student===student&&x.topic===t&&x.question===q).forEach(photo=>{
@@ -183,6 +199,7 @@ async function showPhotos(t,q,target){
     wrap.append(img,btn);
     target.append(wrap);});
   }
+
 function dimensions(blob){
   return new Promise((resolve,reject)=>{
     const url=URL.createObjectURL(blob),img=new Image();
@@ -191,6 +208,7 @@ function dimensions(blob){
     img.onerror=reject;
     img.src=url;});
   }
+
 async function makeWord(){
   const status=$("statusMessage"),button=$("finishButton");
   if(!window.docx){
@@ -246,9 +264,4 @@ async function makeWord(){
 (async()=>{
   const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
   if(saved&&saved.student)await startApp();})();
-// For teacher testing: run clearStudentSession() in the browser console.
-window.clearStudentSession=()=>{
-  localStorage.removeItem(SESSION_KEY);
-  localStorage.removeItem(PROGRESS_KEY);
-  location.reload();
-};
+
