@@ -51,7 +51,8 @@ function buildPages(){
     {type:"video",topic:i,title:t.title+" - Video"},
     {type:"exercise",topic:i,title:t.title+" - Class exercise"},
     {type:"homework",topic:i,title:t.title+" - Homework"}));
-  pages.push({type:"summary",title:"Final summary"});}
+  pages.push({type:"summary",title:"Final summary"});
+}
 function saveProgress(){
   localStorage.setItem(PROGRESS_KEY,JSON.stringify({pageIndex}));
 }
@@ -77,6 +78,7 @@ async function startApp(){
   student=saved.student;
   $("lesson").hidden=false;
   $("studentLabel").textContent="Student: "+student;
+  $("studentSelection").hidden=true
   db=await openDB();
   buildPages();
   const p=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}");
