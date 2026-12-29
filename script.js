@@ -100,7 +100,7 @@ $("nextButton").onclick=()=>{
 $("finishButton").onclick=makeWord;
 function video(url){
   return url?`
-  <iframe class="video" src="${escapeHTML(url)}" title="Lesson video" allowfullscreen>url</iframe>`:"<p>Video missing.</p>";}
+  <a href="${escapeHTML(url)}" allowfullscreen>url</a>`:"<p>Video missing.</p>";}
 function escapeHTML(s){
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function renderPage(){
