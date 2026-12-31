@@ -25,10 +25,16 @@ const $=id=>document.getElementById(id), DB_NAME="cmPhotos", STORE="photos", SES
 let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
-const students = [["Abebe", "kebede", "alemitu", "Almaz"],["Ada", "helen", "david", "john"]];
 const sections=["3c","3d"];
-
-
+async function loadStudentList(sectionStudentsFile) {
+  sectionStudentsFile.forEach(secStudents => {
+  const response = await fetch(secStudents);
+  const list = await response.json(); // Automatically parses into a JS array/object
+  console.log(list);
+  });  
+}
+loadStudentList(["3c.json","3c.json"]);
+const students = [["Abebe","kebe"],["Ada", "helen", "david", "john"]];
   
 sections.forEach(sec => {
   const option = new Option(sec);
