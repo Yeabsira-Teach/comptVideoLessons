@@ -168,7 +168,8 @@ async function renderPage(){
     $("pageContent").innerHTML=video(course.topics[p.topic].video);
   if(p.type==="exercise"){
     $("pageContent").textContent=course.topics[p.topic].exercise.instuction;    
-    $("pageContent").innerHTML=image('./images/bibleStudy.png');
+    $("pageContent").appendChild(image('./images/bibleStudy.png'));    
+    $("pageContent").appendChild(image('./images/bibleStudy.png'));
   }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
