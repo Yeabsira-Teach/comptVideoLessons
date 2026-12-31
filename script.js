@@ -9,12 +9,12 @@ const course={
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
-      video:"https://notebooklm.link.google/lNoxIkPrdOkX",
+      video:"https://youtu.be/HVxoZhospzE",
       exercise:"Try the following exersises.",
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 3: Best approximation",
-      video:"https://notebooklm.link.google/N9ao6bEAmBU7",
+      video:"https://youtu.be/-IAXva06dNY",
       exercise:"Try the following exersises.",
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
@@ -112,7 +112,7 @@ $("nextButton").onclick=()=>{
 $("finishButton").onclick=makeWord;
 function video(url){
   return url?`
-  <a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to notebook video</a>`:"<p>Video missing.</p>";
+  <a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to the video</a>`:"<p>Video missing.</p>";
 }
 
 function escapeHTML(s){
