@@ -5,17 +5,17 @@ const course={
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
-      exercise:{instruction:"Pay attention to the following exersises.",image:['./images/jacobi_example.png','./images/bibleStudy.png']},
+      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/jacobi_example.png','./images/bibleStudy.png']},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
       video:"https://youtu.be/HVxoZhospzE",
-      exercise:{instruction:"Pay attention to the following exersises.",image:[""]},
+      exercise:{instruction:"Pay attention to the following exersises.",images:[""]},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 3: Best approximation",
       video:"https://youtu.be/-IAXva06dNY",
-     exercise:{instruction:"Pay attention to the following exersises.",image:[""]},
+     exercise:{instruction:"Pay attention to the following exersises.",images:[""]},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
   ]
@@ -169,8 +169,10 @@ async function renderPage(){
     $("pageContent").innerHTML=video(course.topics[p.topic].video);
   if(p.type==="exercise"){
     $("pageContent").textContent=course.topics[p.topic].exercise.instuction; 
-    let exs=course.topics[p.topic].exercise.image
-    exs.forEach(i)=>$("pageContent").appendChild(image(i));
+    let exs=course.topics[p.topic].exercise.images;
+    const fragment = document.createDocumentFragment();
+    exs.forEach(i => fragment.appendChild(image(i)));
+    $("pageContent").appendChild(fragment);
   }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
