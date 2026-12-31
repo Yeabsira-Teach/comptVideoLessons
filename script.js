@@ -142,12 +142,10 @@ function video(url){
   //<a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to the video</a>
 }
 
-function image(url){
+function image(path,alt=""){
   const img = document.createElement('img');
-    img.src = 'https://example.com';
-    img.alt = 'Jaccobi step by step';
-    const container = document.getElementById('image-container');
-    container.appendChild(img);
+    img.src = path;
+    img.alt = alt;
   return img
 }
 
@@ -168,8 +166,10 @@ async function renderPage(){
     $("pageContent").innerHTML=video(course.revisionVideo);
   if(p.type==="video")
     $("pageContent").innerHTML=video(course.topics[p.topic].video);
-  if(p.type==="exercise")
-    $("pageContent").textContent=course.topics[p.topic].exercise;
+  if(p.type==="exercise"){
+    $("pageContent").textContent=course.topics[p.topic].exercise;    
+    $("pageContent").innerHTML=image('./images/photo.jpg');
+  }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
     await renderHomework(p.topic); 
