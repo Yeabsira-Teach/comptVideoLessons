@@ -26,7 +26,7 @@ let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
 const sections=["3c","3d"];
-async function loadStudentList(sectionStudentsFile) {
+function loadStudentList(sectionStudentsFile) {
   sectionStudentsFile.forEach(secStudents => {
   const response = await fetch(secStudents);
   const list = await response.json(); // Automatically parses into a JS array/object
