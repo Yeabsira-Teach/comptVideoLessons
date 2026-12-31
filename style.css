@@ -104,9 +104,9 @@ hr {
   margin: 16px 0;                /* Space above and below */
 }
 .scrollable-box {
-    width: 700px;
-    height: 350px;       /* Must have a fixed or max height */
-    overflow-y: auto;    /* Adds vertical scrollbar only when needed */
+    width: 650px;
+    height: 300px;       
+    overflow-y: auto;   
     border: 1px solid #ccc;
     padding: 10px;
   }
