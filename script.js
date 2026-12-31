@@ -5,7 +5,7 @@ const course={
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
-      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/jacobi_example.png','./images/gs_example.png']},
+      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/lsp_example.png','./images/jacobi_example.png','./images/gs_example.png']},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
