@@ -98,3 +98,8 @@ footer{border-top:1px solid #ddd;
 }
 [hidden]{display:none!important}
 @media(max-width:600px){body{padding:8px}.page{padding:14px}}
+hr {
+  border: none;
+  border-top: 2px solid #000000; /* Thickness, style, and color */
+  margin: 16px 0;                /* Space above and below */
+}
