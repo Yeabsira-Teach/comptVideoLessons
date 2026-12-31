@@ -25,10 +25,10 @@ const $=id=>document.getElementById(id), DB_NAME="cmPhotos", STORE="photos", SES
 let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
-const students = [["Apple", "Banana", "Mango", "Orange"],["Apple", "Banana", "Mango", "Orange"]];
+const students = [["Abebe", "kebede", "alemitu", "Almaz"],["Ada", "helen", "david", "john"]];
 const sections=["3c","3d"];
 
-//$("studentName").disabled=true;
+
   
 sections.forEach(sec => {
   const option = new Option(sec);
@@ -39,9 +39,9 @@ $("studSection").addEventListener("change", (event) => {
     const selectedValue = event.target.value;
     section = event.target.options[event.target.selectedIndex].text;
     studList=students[sections.indexOf(section)];
-  //$("studentName").disabled=false;
-    studList.forEach(fruit => {
-      const option = new Option(fruit, fruit.toLowerCase());
+    $("studentName").innerHTML = "";;
+    studList.forEach(name => {
+      const option = new Option(name, name.toLowerCase());
       $("studentName").add(option);
     });
 });  
@@ -146,7 +146,7 @@ function image(path,alt=""){
   const img = document.createElement('img');
     img.src = path;
     img.alt = alt;
-    img.width = 800;
+    img.width = 700;
   return img
 }
 
@@ -173,6 +173,8 @@ async function renderPage(){
     const fragment = document.createDocumentFragment();
     exs.forEach(i => fragment.appendChild(image(i)));
     $("pageContent").appendChild(fragment);
+    $("pageContent").appendChild(document.createElement('br'));
+    $("pageContent").appendChild(document.createElement('hr'));
     $("pageContent").appendChild(document.createElement('br'));
   }
   if(p.type==="homework"){ 
