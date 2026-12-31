@@ -27,11 +27,15 @@ const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
 const fruits = ["Apple", "Banana", "Mango", "Orange"];
 
+["3c","3d"].forEach(sec => {
+  const option = new Option(sec);
+  $(studSection).add(option);
+});
+$(studentselection).
 fruits.forEach(fruit => {
   const option = new Option(fruit, fruit.toLowerCase());
   $(studentName).add(option);
 });
-
 
 function openDB(){
   return new Promise((resolve,reject)=>{
