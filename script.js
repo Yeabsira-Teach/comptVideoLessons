@@ -20,9 +20,18 @@ const course={
         "Question 2: Add another homework question."]},
   ]
 };
-const $=id=>document.getElementById(id), DB_NAME="cmPhotos", STORE="photos", SESSION_KEY="cmStudentSession", PROGRESS_KEY="cmStudentProgress";
-let student="",pages=[],pageIndex=0,db;
+
+const $=id=>document.getElementById(id), DB_NAME="cmPhotos", STORE="photos", SESSION_KEY="cmStudentSession", KEY_SECTION="cmStudentSection", PROGRESS_KEY="cmStudentProgress";
+let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+
+const fruits = ["Apple", "Banana", "Mango", "Orange"];
+
+fruits.forEach(fruit => {
+  const option = new Option(fruit, fruit.toLowerCase());
+  $(studentName).add(option);
+});
+
 
 function openDB(){
   return new Promise((resolve,reject)=>{
@@ -64,6 +73,7 @@ function saveProgress(){
 
 $("startLesson").onclick=async()=>{
   student=$("studentName").value;
+  section=$("studentName").value;
   if(!student){
     $("rosterMessage").textContent="Please choose your name.";
     return;
@@ -74,6 +84,7 @@ $("startLesson").onclick=async()=>{
     return;
   }
   localStorage.setItem(SESSION_KEY,JSON.stringify({student}));
+  localStorage.setItem(KEY_SECTION,JSON.stringify({section}));
   $("studentSelection").hidden=true
   await startApp();
 };
@@ -110,6 +121,7 @@ $("nextButton").onclick=()=>{
 };
 
 $("finishButton").onclick=makeWord;
+
 function video(url){
   return url?`
   <iframe class="video" src="${escapeHTML(url)}" title="Lesson video" allowfullscreen></iframe>`:"<p>Video missing.</p>";
@@ -150,7 +162,8 @@ async function renderPage(){
 }
 
 async function renderHomework(t){
-  const target=$("questionList");target.innerHTML="";
+  const target=$("questionList");
+  target.innerHTML="";
   for(let q=0;q<course.topics[t].homework.length;q++){
     const section=document.createElement("div");
     section.className="question";
@@ -172,6 +185,7 @@ async function renderHomework(t){
           await putPhoto(
         {id:student+"|"+t+"|"+q+"|"+crypto.randomUUID(),
         student,
+        section,
         topic:t,
         question:q,
         name:file.name,blob:file})
@@ -224,6 +238,8 @@ async function makeWord(){
     content=[new Paragraph({text:course.title,heading:HeadingLevel.TITLE}),
       new Paragraph({children:[new TextRun({text:"Student: ",bold:true}),
         new TextRun(student)]}),
+      new Paragraph({children:[new TextRun({text:"Section: ",bold:true}),
+        new TextRun(section)]}),
         new Paragraph({text:"Homework submission"})];
     for(let t=0;t<course.topics.length;t++){
       content.push(new Paragraph({
@@ -251,7 +267,7 @@ async function makeWord(){
     const blob=await Packer.toBlob(doc);
     const url=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=url;
-    a.download=student.replace(/[^a-z0-9_-]/gi,"_")+"_Computational_Methods.docx";
+    a.download=student.replace(/[^a-z0-9_-]/gi,"_")+"_"+section+"_Computational_Methods.docx";
     a.click();
     URL.revokeObjectURL(url);
     status.textContent="Word document generated. Upload it to Google Classroom.";
