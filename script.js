@@ -29,9 +29,9 @@ const sections=["3c","3d"];
 async function loadStudentList(studentsFile) {
   const response = await fetch(studentsFile);
   const list = await response.json();
-  console.log(list);  
+  return  JSON.parse(list);  
 }
-loadStudentList("3c.json"); 
+console.log(loadStudentList("3c.json")); 
 const students = [["Abebe","kebe"],["Ada", "helen", "david", "john"]];
   
 sections.forEach(sec => {
