@@ -25,17 +25,27 @@ const $=id=>document.getElementById(id), DB_NAME="cmPhotos", STORE="photos", SES
 let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
-const fruits = ["Apple", "Banana", "Mango", "Orange"];
+const students = [["Apple", "Banana", "Mango", "Orange"],["Apple", "Banana", "Mango", "Orange"]];
+const sections=["3c","3d"]
 
-["3c","3d"].forEach(sec => {
+$("studentSelection").disabled=True
+  
+sections.forEach(sec => {
   const option = new Option(sec);
-  $(studSection).add(option);
+  $("studSection").add(option);
 });
-$(studentselection).
-fruits.forEach(fruit => {
-  const option = new Option(fruit, fruit.toLowerCase());
-  $(studentName).add(option);
-});
+
+$("studSection").addEventListener("change", (event) => {
+    const selectedValue = event.target.value;
+    section = event.target.options[event.target.selectedIndex].text;
+    studList=students[sections.indexOf(section)]
+  $("studentSelection").disabled=False
+    studList.forEach(fruit => {
+      const option = new Option(fruit, fruit.toLowerCase());
+      $("studentName").add(option);
+    });
+}
+  
 
 function openDB(){
   return new Promise((resolve,reject)=>{
@@ -235,7 +245,8 @@ async function makeWord(){
     status.textContent="Word export library did not load. Check your internet connection.";
     return;
   }
-  button.disabled=true;status.textContent="Preparing Word document...";
+  button.disabled=true;
+  status.textContent="Preparing Word document...";
   try{
     const {Document,Packer,Paragraph,TextRun,HeadingLevel,ImageRun}=
     window.docx,photos=(await allPhotos()).filter(x=>x.student===student),
