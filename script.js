@@ -171,7 +171,13 @@ async function renderPage(){
     $("pageContent").textContent=course.topics[p.topic].exercise.instuction; 
     let exs=course.topics[p.topic].exercise.images;
     const fragment = document.createDocumentFragment();
-    exs.forEach(i => fragment.appendChild(image(i)));
+    exs.forEach(i => {
+      fragment.appendChild(image(i))
+      fragment.appendChild(document.createElement('br'));
+     fragment.appendChild(document.createElement('hr'));
+    fragment.appendChild(document.createElement('br'));
+    });
+      
     $("pageContent").appendChild(fragment);
     $("pageContent").appendChild(document.createElement('br'));
     $("pageContent").appendChild(document.createElement('hr'));
