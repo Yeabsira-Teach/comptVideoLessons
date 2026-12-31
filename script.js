@@ -28,7 +28,7 @@ const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const students = [["Apple", "Banana", "Mango", "Orange"],["Apple", "Banana", "Mango", "Orange"]];
 const sections=["3c","3d"];
 
-$("studentSelection").disabled=true;
+$("studentName").disabled=true;
   
 sections.forEach(sec => {
   const option = new Option(sec);
@@ -39,7 +39,7 @@ $("studSection").addEventListener("change", (event) => {
     const selectedValue = event.target.value;
     section = event.target.options[event.target.selectedIndex].text;
     studList=students[sections.indexOf(section)];
-  $("studentSelection").disabled=false;
+  $("studentName").disabled=false;
     studList.forEach(fruit => {
       const option = new Option(fruit, fruit.toLowerCase());
       $("studentName").add(option);
@@ -146,6 +146,7 @@ function image(path,alt=""){
   const img = document.createElement('img');
     img.src = path;
     img.alt = alt;
+    img.width = 400;
   return img
 }
 
