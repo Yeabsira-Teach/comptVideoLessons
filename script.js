@@ -5,7 +5,7 @@ const course={
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
-      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/jacobi_example.png','./images/bibleStudy.png']},
+      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/jacobi_example.png','./images/gs_example.png']},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
@@ -28,7 +28,7 @@ const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const students = [["Apple", "Banana", "Mango", "Orange"],["Apple", "Banana", "Mango", "Orange"]];
 const sections=["3c","3d"];
 
-$("studentName").disabled=true;
+//$("studentName").disabled=true;
   
 sections.forEach(sec => {
   const option = new Option(sec);
@@ -39,7 +39,7 @@ $("studSection").addEventListener("change", (event) => {
     const selectedValue = event.target.value;
     section = event.target.options[event.target.selectedIndex].text;
     studList=students[sections.indexOf(section)];
-  $("studentName").disabled=false;
+  //$("studentName").disabled=false;
     studList.forEach(fruit => {
       const option = new Option(fruit, fruit.toLowerCase());
       $("studentName").add(option);
@@ -146,7 +146,7 @@ function image(path,alt=""){
   const img = document.createElement('img');
     img.src = path;
     img.alt = alt;
-    img.width = 600;
+    img.width = 800;
   return img
 }
 
@@ -173,6 +173,7 @@ async function renderPage(){
     const fragment = document.createDocumentFragment();
     exs.forEach(i => fragment.appendChild(image(i)));
     $("pageContent").appendChild(fragment);
+    $("pageContent").appendChild(document.createElement('br'));
   }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
