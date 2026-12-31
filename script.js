@@ -31,7 +31,12 @@ async function loadStudentList(studentsFile) {
   const list = await response.json();
   return  JSON.parse(list);  
 }
-console.log(loadStudentList("3c.json")); 
+async function populateStudents() {
+  const std = await loadStudentList("3c.json"); 
+  console.log(std); 
+}
+
+populateStudents();
 const students = [["Abebe","kebe"],["Ada", "helen", "david", "john"]];
   
 sections.forEach(sec => {
