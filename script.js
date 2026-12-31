@@ -26,9 +26,9 @@ let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
 const students = [["Apple", "Banana", "Mango", "Orange"],["Apple", "Banana", "Mango", "Orange"]];
-const sections=["3c","3d"]
+const sections=["3c","3d"];
 
-$("studentSelection").disabled=True
+$("studentSelection").disabled=true;
   
 sections.forEach(sec => {
   const option = new Option(sec);
@@ -39,7 +39,7 @@ $("studSection").addEventListener("change", (event) => {
     const selectedValue = event.target.value;
     section = event.target.options[event.target.selectedIndex].text;
     studList=students[sections.indexOf(section)];
-  $("studentSelection").disabled=False;
+  $("studentSelection").disabled=false;
     studList.forEach(fruit => {
       const option = new Option(fruit, fruit.toLowerCase());
       $("studentName").add(option);
@@ -159,7 +159,7 @@ async function renderPage(){
   $("homeworkArea").hidden=true;
   $("finishButton").hidden=true;
   $("nextButton").hidden=pageIndex===pages.length-1;
-  $("backButton").disabled=pageIndex===0;
+  $("backButton").=pageIndex===0;
   $("progressLabel").textContent=`Page ${pageIndex+1} of ${pages.length}`;
   $("progressBar").style.width=`${(pageIndex+1)/pages.length*100}%`;
   if(p.type==="revision")
@@ -168,7 +168,7 @@ async function renderPage(){
     $("pageContent").innerHTML=video(course.topics[p.topic].video);
   if(p.type==="exercise"){
     $("pageContent").textContent=course.topics[p.topic].exercise;    
-    $("pageContent").innerHTML=image('./images/photo.jpg');
+    $("pageContent").innerHTML=image('./images/bibleStudy.png');
   }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
