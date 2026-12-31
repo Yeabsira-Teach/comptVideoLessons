@@ -4,7 +4,7 @@ const course={
   revisionVideo:"", 
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
-      video:"https://www.youtube.com/watch?v=JlVrun_fnPk",
+      video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
       exercise:"Try the following exersises.",
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
@@ -124,7 +124,7 @@ $("finishButton").onclick=makeWord;
 
 function video(url){
   return url?`
-  <iframe class="video" src="${escapeHTML(url)}" title="Lesson video" allowfullscreen></iframe>`:"<p>Video missing.</p>";
+ <iframe class="video" src="${escapeHTML(url)}" title="Lesson video" allowfullscreen></iframe>`:"<p>Video missing.</p>";
   
   //<a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to the video</a>
 }
