@@ -5,7 +5,7 @@ const course={
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
-      exercise:{instruction:"Pay attention to the following exersises.",image:[""]},
+      exercise:{instruction:"Pay attention to the following exersises.",image:['./images/jacobi_example.png','./images/bibleStudy.png']},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
@@ -167,9 +167,9 @@ async function renderPage(){
   if(p.type==="video")
     $("pageContent").innerHTML=video(course.topics[p.topic].video);
   if(p.type==="exercise"){
-    $("pageContent").textContent=course.topics[p.topic].exercise.instuction;    
-    $("pageContent").appendChild(image('./images/bibleStudy.png'));    
-    $("pageContent").appendChild(image('./images/bibleStudy.png'));
+    $("pageContent").textContent=course.topics[p.topic].exercise.instuction; 
+    let exs=course.topics[p.topic].exercise.image
+    exs.forEach(i)=>$("pageContent").appendChild(image(i));
   }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
