@@ -26,14 +26,12 @@ let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
 const sections=["3c","3d"];
-async function loadStudentList(sectionStudentsFile) {
-  sectionStudentsFile.forEach(secStudents => {
-  const response = await fetch(secStudents);
-  const list = await response.json(); // Automatically parses into a JS array/object
-  console.log(list);
-  });  
+async function loadStudentList(studentsFile) {
+  const response = await fetch(studentsFile);
+  const list = await response.json();
+  console.log(list);  
 }
-await loadStudentList(["3c.json","3d.json"]);
+loadStudentList("3c.json"); 
 const students = [["Abebe","kebe"],["Ada", "helen", "david", "john"]];
   
 sections.forEach(sec => {
