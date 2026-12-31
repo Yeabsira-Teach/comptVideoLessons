@@ -38,14 +38,13 @@ sections.forEach(sec => {
 $("studSection").addEventListener("change", (event) => {
     const selectedValue = event.target.value;
     section = event.target.options[event.target.selectedIndex].text;
-    studList=students[sections.indexOf(section)]
-  $("studentSelection").disabled=False
+    studList=students[sections.indexOf(section)];
+  $("studentSelection").disabled=False;
     studList.forEach(fruit => {
       const option = new Option(fruit, fruit.toLowerCase());
       $("studentName").add(option);
     });
-}
-  
+});  
 
 function openDB(){
   return new Promise((resolve,reject)=>{
@@ -141,6 +140,15 @@ function video(url){
  <iframe class="video" src="${escapeHTML(url)}" title="Lesson video" allowfullscreen></iframe>`:"<p>Video missing.</p>";
   
   //<a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to the video</a>
+}
+
+function image(url){
+  const img = document.createElement('img');
+    img.src = 'https://example.com';
+    img.alt = 'Jaccobi step by step';
+    const container = document.getElementById('image-container');
+    container.appendChild(img);
+  return img
 }
 
 function escapeHTML(s){
