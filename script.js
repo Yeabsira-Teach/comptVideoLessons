@@ -29,11 +29,11 @@ const sections=["3c","3d"];
 async function loadStudentList(studentsFile) {
   const response = await fetch(studentsFile);
   const list = await response.json();
-  return  JSON.parse(list);  
+  return  list;  
 }
 async function populateStudents() {
   const std = await loadStudentList("3c.json"); 
-  console.log(std); 
+  console.log(JSON.parse(std)); 
 }
 
 populateStudents();
