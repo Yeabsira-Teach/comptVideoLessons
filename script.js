@@ -159,7 +159,7 @@ async function renderPage(){
   $("homeworkArea").hidden=true;
   $("finishButton").hidden=true;
   $("nextButton").hidden=pageIndex===pages.length-1;
-  $("backButton").=pageIndex===0;
+  $("backButton").hidden=pageIndex===0;
   $("progressLabel").textContent=`Page ${pageIndex+1} of ${pages.length}`;
   $("progressBar").style.width=`${(pageIndex+1)/pages.length*100}%`;
   if(p.type==="revision")
