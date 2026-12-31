@@ -86,7 +86,7 @@ function saveProgress(){
 
 $("startLesson").onclick=async()=>{
   student=$("studentName").value;
-  section=$("studentName").value;
+  section=$("studSection").value;
   if(!student){
     $("rosterMessage").textContent="Please choose your name.";
     return;
