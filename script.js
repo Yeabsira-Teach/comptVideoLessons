@@ -4,7 +4,7 @@ const course={
   revisionVideo:"", 
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
-      video:"https://notebooklm.link.google/q2UeIobWO4Zj",
+      video:"https://youtu.be/JlVrun_fnPk",
       exercise:"Try the following exersises.",
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
