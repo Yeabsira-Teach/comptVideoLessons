@@ -6,21 +6,20 @@
 </head>
 <body><main class="page">
   <header><h1>Computational Methods</h1><p id="greeting">ሰላም ✋, welcome!</p></header>
-
-  <label for="section-select">Choose your section:</label>
-
-<select name="section" id="section-select">
-  <option value="">--Please choose your section--</option>
-</select>
+  
   <section id="studentSelection" class="panel">
     <p id="rosterMessage" class="message"></p>
+    <h3>Select your Section</h3>
+    <select name="section" id="section-select">
+      <option value="">--Choose your section--</option>
+    </select>
     <h2>Select your name</h2>
     <div id="studentChoice" >
-      <label for="studentName">Choose Your name</label>
       <select id="studentName">
         <option value="Abebe">--Choose Your name--</option>
       </select>
-      <button id="startLesson">Start lesson</button></div>
+      <button id="startLesson">Start lesson</button>
+    </div>
   </section>
   <section id="lesson" hidden>
     <div class="student-line">
