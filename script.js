@@ -5,17 +5,17 @@ const course={
   topics:[
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
-      exercise:"Pay attention to the following exersises.",
+      exercise:{instruction:"Pay attention to the following exersises.",image:""},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 2: Polynomial interpolation",
       video:"https://youtu.be/HVxoZhospzE",
-      exercise:"Try the following exersises.",
+      exercise:{instruction:"Pay attention to the following exersises.",image:""},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
     {title:"Topic 3: Best approximation",
       video:"https://youtu.be/-IAXva06dNY",
-      exercise:"Try the following exersises.",
+     exercise:{instruction:"Pay attention to the following exersises.",image:""},
       homework:["Question 1: Replace with your homework question.",
         "Question 2: Add another homework question."]},
   ]
@@ -167,7 +167,7 @@ async function renderPage(){
   if(p.type==="video")
     $("pageContent").innerHTML=video(course.topics[p.topic].video);
   if(p.type==="exercise"){
-    $("pageContent").textContent=course.topics[p.topic].exercise;    
+    $("pageContent").textContent=course.topics[p.topic].exercise.instuction;    
     $("pageContent").innerHTML=image('./images/bibleStudy.png');
   }
   if(p.type==="homework"){ 
