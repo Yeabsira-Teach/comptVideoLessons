@@ -33,7 +33,8 @@ async function loadStudentList(studentsFile) {
 }
 async function populateStudents() {
   const std = await loadStudentList("3c.json"); 
-  const parsedData = typeof std === 'string' ? JSON.parse(std) : std;
+  console.log(std[0]."name"); 
+  const parsedData = JSON.parse(std);
 
   console.log(parsedData); 
 }
