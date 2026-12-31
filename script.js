@@ -33,7 +33,7 @@ async function loadStudentList(sectionStudentsFile) {
   console.log(list);
   });  
 }
-loadStudentList(["3c.json","3c.json"]);
+loadStudentList(["3c.json","3d.json"]);
 const students = [["Abebe","kebe"],["Ada", "helen", "david", "john"]];
   
 sections.forEach(sec => {
