@@ -179,9 +179,6 @@ async function renderPage(){
     });
       
     $("pageContent").appendChild(fragment);
-    $("pageContent").appendChild(document.createElement('br'));
-    $("pageContent").appendChild(document.createElement('hr'));
-    $("pageContent").appendChild(document.createElement('br'));
   }
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
