@@ -146,7 +146,7 @@ function image(path,alt=""){
   const img = document.createElement('img');
     img.src = path;
     img.alt = alt;
-    img.width = 100%;;
+    img.width = 100%;
   return img
 }
 
