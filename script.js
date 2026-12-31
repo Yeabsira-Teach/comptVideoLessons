@@ -112,7 +112,9 @@ $("nextButton").onclick=()=>{
 $("finishButton").onclick=makeWord;
 function video(url){
   return url?`
-  <a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to the video</a>`:"<p>Video missing.</p>";
+  <iframe class="video" src="${escapeHTML(url)}" title="Lesson video" allowfullscreen></iframe>`:"<p>Video missing.</p>";
+  
+  //<a href="${escapeHTML(url)}" allowfullscreen>click here to be redirected to the video</a>
 }
 
 function escapeHTML(s){
