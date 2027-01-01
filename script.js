@@ -1,4 +1,3 @@
-/* Edit the course object to add your actual lesson videos, topics and questions. */
 const course={
   title:"Computational Methods",
   revisionVideo:"", 
@@ -6,18 +5,18 @@ const course={
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
       exercise:{instruction:"Pay attention to the following exersises.",images:['./images/lsp_example.png','./images/jacobi_example.png','./images/gs_example.png']},
-      homework:["Question 1: Replace with your homework question.",
-        "Question 2: Add another homework question."]},
+      homework:["Question 1: Attach the solution for question 1.",
+        "Question 2: Attach the solution for question 2."]},
     {title:"Topic 2: Polynomial interpolation",
       video:"https://www.youtube.com/embed/HVxoZhospzE?si=Fhs291hu1HWP2AwQ",
       exercise:{instruction:"Pay attention to the following exersises.",images:['./images/polynomial_example.png','./images/lagrange_example.png']},
-      homework:["Question 1: Replace with your homework question.",
-        "Question 2: Add another homework question."]},
+      homework:["Question 1: Attach the solution for question 1.",
+        "Question 2: Attach the solution for question 2."]},
     {title:"Topic 3: Best approximation",
       video:"https://www.youtube.com/embed/-IAXva06dNY?si=Fl9_RWa5PvRqjugf",
      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/jacobi_example.png','./images/gs_example.png']},
-      homework:["Question 1: Replace with your homework question.",
-        "Question 2: Add another homework question."]},
+      homework:["Question 1: Attach the solution for question 1.",
+        "Question 2: Attach the solution for question 2."]},
   ]
 };
 
@@ -158,7 +157,7 @@ function image(path,alt=""){
   const img = document.createElement('img');
     img.src = path;
     img.alt = alt;
-    img.width = 700;
+    //img.width = 700;
   return img
 }
 
