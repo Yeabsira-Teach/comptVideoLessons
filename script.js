@@ -26,6 +26,8 @@ let student="",section="",pages=[],pageIndex=0,db;
 const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
 const sections=["3c","3d"];
+const students = [["Abebe","kebe"],["Adane", "helen"]];
+
 async function loadStudentList(studentsFile) {
   const response = await fetch(studentsFile);
   const list = await response.json();
@@ -34,12 +36,12 @@ async function loadStudentList(studentsFile) {
 async function populateStudents() {
   const std = await loadStudentList("3c.json"); 
   const data = typeof std === 'string' ? JSON.parse(std) : std;
-
-  console.log(data[0].name); 
+  students[0]=[];
+  data.forEach(n =>{students[0].push(n.name)});
 }
 
 populateStudents();
-const students = [["Abebe","kebe"],["Ada", "helen", "david", "john"]];
+
   
 sections.forEach(sec => {
   const option = new Option(sec);
