@@ -104,7 +104,7 @@ hr {
   margin: 16px 0;                /* Space above and below */
 }
 .scrollable-box {
-    width: 850px;
+    width: 900px;
     height: 400px;       
     overflow-y: auto;   
     border: 1px solid #ccc;
