@@ -9,7 +9,7 @@ body{
     line-height:1.5
 }
 .page{
-    max-width:850px;
+    max-width:950px;
     margin:0 auto;
     background:#fff;
     padding:24px;
@@ -105,7 +105,7 @@ hr {
 }
 .scrollable-box {
     width: 700px;
-    height: 350px;       
+    height: 450px;       
     overflow-y: auto;   
     border: 1px solid #ccc;
     padding: 10px;
