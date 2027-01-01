@@ -37,7 +37,7 @@ async function populateStudents(fn,i) {
   const std = await loadStudentList(fn+".json"); 
   const data = typeof std === 'string' ? JSON.parse(std) : std;
   students[i]=[];
-  data.forEach(n =>{students[0].push(n.name)});
+  data.forEach(n =>{students[i].push(n.name)});
 }
   
 sections.forEach((sec,i) => {
