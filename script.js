@@ -158,6 +158,8 @@ function image(path,alt=""){
     img.src = path;
     img.alt = alt;
     //img.width = 700;
+    img.style.width = "60%";
+    img.style.height = "auto"; 
   return img
 }
 
