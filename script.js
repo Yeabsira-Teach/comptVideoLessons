@@ -33,19 +33,18 @@ async function loadStudentList(studentsFile) {
   const list = await response.json();
   return  list;  
 }
-async function populateStudents() {
-  const std = await loadStudentList("3c.json"); 
+async function populateStudents(fn,i) {
+  const std = await loadStudentList(fn+".json"); 
   const data = typeof std === 'string' ? JSON.parse(std) : std;
-  students[0]=[];
+  students[i]=[];
   data.forEach(n =>{students[0].push(n.name)});
 }
-
-populateStudents();
-
   
-sections.forEach(sec => {
+sections.forEach((sec,i) => {
   const option = new Option(sec);
   $("studSection").add(option);
+
+  populateStudents(sec,i);
 });
 
 $("studSection").addEventListener("change", (event) => {
