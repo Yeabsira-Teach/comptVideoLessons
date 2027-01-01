@@ -158,7 +158,7 @@ function image(path,alt=""){
     img.src = path;
     img.alt = alt;
     //img.width = 700;
-    img.style.width = "80%";
+    img.style.width = "99%";
     img.style.height = "auto"; 
   return img
 }
