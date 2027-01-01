@@ -9,7 +9,7 @@ const course={
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 2: Polynomial interpolation",
       video:"https://www.youtube.com/embed/HVxoZhospzE?si=Fhs291hu1HWP2AwQ",
-      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/polynomial_example.png','./images/lagrange_example.png']},
+      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/polynomial_example.png','./images/lagrange_example.png','./images/Newton_example.png']},
       homework:["Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 3: Best approximation",
