@@ -5,17 +5,17 @@ const course={
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
       exercise:{instruction:"Pay attention to the following exersises.",images:['./images/lsp_example.png','./images/jacobi_example.png','./images/gs_example.png']},
-      homework:["Question 1: Attach the solution for question 1.",
+      homework:[image:"./images/lsp_example.png","Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 2: Polynomial interpolation",
       video:"https://www.youtube.com/embed/HVxoZhospzE?si=Fhs291hu1HWP2AwQ",
       exercise:{instruction:"Pay attention to the following exersises.",images:['./images/polynomial_example.png','./images/lagrange_example.png','./images/Newton_example.png']},
-      homework:["Question 1: Attach the solution for question 1.",
+      homework:[image:'./images/lsp_example.png',"Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 3: Best approximation",
       video:"https://www.youtube.com/embed/-IAXva06dNY?si=Fl9_RWa5PvRqjugf",
      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/laguerre_example.png']},
-      homework:["Question 1: Attach the solution for question 1.",
+      homework:[image:'./images/lsp_example.png',"Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
   ]
 };
@@ -193,10 +193,15 @@ async function renderPage(){
       
     $("pageContent").appendChild(fragment);
   }
+  
   if(p.type==="homework"){ 
     $("homeworkArea").hidden=false;
+    let hw=course.topics[p.topic].homework.image;
+    $("pageContent").appendChild(image(hw));
+    
     await renderHomework(p.topic); 
   }
+  
   if(p.type==="summary"){
     const photos=(await allPhotos()).filter(x=>x.student===student);
     $("pageContent").innerHTML=`<p>Well done, ${escapeHTML(student)}. You have reached the end of the lesson.</p>
