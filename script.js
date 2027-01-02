@@ -14,7 +14,7 @@ const course={
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 3: Best approximation",
       video:"https://www.youtube.com/embed/-IAXva06dNY?si=Fl9_RWa5PvRqjugf",
-     exercise:{instruction:"Pay attention to the following exersises.",images:['./images/laguerre_example.png']},
+     exercise:{instruction:"Pay attention to the following exersises.",images:['./images/laguerre_example.jpg']},
       homework:[image:'./images/lsp_example.png',"Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
   ]
