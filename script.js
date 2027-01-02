@@ -5,17 +5,17 @@ const course={
     {title:"Topic 1: LSP and iterative Methods",
       video:"https://www.youtube.com/embed/JlVrun_fnPk?si=c0F6MsSLPWNYSDCJ",
       exercise:{instruction:"Pay attention to the following exersises.",images:['./images/lsp_example.png','./images/jacobi_example.png','./images/gs_example.png']},
-      homework:[image:"./images/lsp_example.png","Question 1: Attach the solution for question 1.",
+      homework:{image:"./images/lsp_example.png",Q:["Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 2: Polynomial interpolation",
       video:"https://www.youtube.com/embed/HVxoZhospzE?si=Fhs291hu1HWP2AwQ",
       exercise:{instruction:"Pay attention to the following exersises.",images:['./images/polynomial_example.png','./images/lagrange_example.png','./images/Newton_example.png']},
-      homework:[image:'./images/lsp_example.png',"Question 1: Attach the solution for question 1.",
+       homework:{image:"./images/lsp_example.png",Q:["Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
     {title:"Topic 3: Best approximation",
       video:"https://www.youtube.com/embed/-IAXva06dNY?si=Fl9_RWa5PvRqjugf",
      exercise:{instruction:"Pay attention to the following exersises.",images:['./images/laguerre_example.jpg']},
-      homework:[image:'./images/lsp_example.png',"Question 1: Attach the solution for question 1.",
+       homework:{image:"./images/lsp_example.png",Q:["Question 1: Attach the solution for question 1.",
         "Question 2: Attach the solution for question 2."]},
   ]
 };
@@ -214,7 +214,8 @@ async function renderPage(){
 async function renderHomework(t){
   const target=$("questionList");
   target.innerHTML="";
-  for(let q=0;q<course.topics[t].homework.length;q++){
+  let hwq=course.topics[t].homework.Q
+  for(let q=0;q<hwq.length;q++){
     const section=document.createElement("div");
     section.className="question";
     const question=document.createElement("p");
